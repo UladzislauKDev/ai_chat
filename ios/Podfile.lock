@@ -1,0 +1,46 @@
+PODS:
+  - daily_flutter (0.37.0):
+    - DailyFlutter-iOS (= 0.37.0)
+    - Flutter
+  - DailyFlutter-iOS (0.37.0):
+    - Flutter
+  - Flutter (1.0.0)
+  - flutter_webrtc (1.2.0):
+    - Flutter
+    - WebRTC-SDK (= 137.7151.12)
+  - permission_handler_apple (9.3.0):
+    - Flutter
+  - WebRTC-SDK (137.7151.12)
+
+DEPENDENCIES:
+  - daily_flutter (from `.symlinks/plugins/daily_flutter/ios`)
+  - Flutter (from `Flutter`)
+  - flutter_webrtc (from `.symlinks/plugins/flutter_webrtc/ios`)
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+
+SPEC REPOS:
+  trunk:
+    - DailyFlutter-iOS
+    - WebRTC-SDK
+
+EXTERNAL SOURCES:
+  daily_flutter:
+    :path: ".symlinks/plugins/daily_flutter/ios"
+  Flutter:
+    :path: Flutter
+  flutter_webrtc:
+    :path: ".symlinks/plugins/flutter_webrtc/ios"
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+
+SPEC CHECKSUMS:
+  daily_flutter: 81c5bde7b99f94fb80f77a761fa10f5c7cce44c7
+  DailyFlutter-iOS: 084d00351fafc6d88c4fa24d57fea857036cd4ce
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  flutter_webrtc: 14e8332bab22e1ed268cf26ae6c0f736c68f1bac
+  permission_handler_apple: 9878588469a2b0d0fc1e048d9f43605f92e6cec2
+  WebRTC-SDK: 1762e2de812354d27a8407d1b2c532064ec39fce
+
+PODFILE CHECKSUM: 32abed853c08beec4c0ffefa825878a4905cbf07
+
+COCOAPODS: 1.16.2
