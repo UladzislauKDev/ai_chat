@@ -1,5 +1,8 @@
 class SessionConfig {
-  const SessionConfig({required this.roomUrl, required this.token});
+  const SessionConfig({
+    required this.roomUrl,
+    required this.token,
+  });
 
   final String roomUrl;
   final String token;

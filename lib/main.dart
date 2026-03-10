@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
       title: 'AI Chat',
       theme: ThemeData(useMaterial3: true),
       home: const ChatPage(
-        serverUrl: 'http://192.168.100.237:8000/api/connect',
+        serverUrl: 'https://starpipe.bershadsky.dev/api/connect',
       ),
     );
   }

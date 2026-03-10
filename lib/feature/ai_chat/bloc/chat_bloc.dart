@@ -1,20 +1,14 @@
 import 'dart:async';
+
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_event.dart';
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_state.dart';
 import 'package:flutter_application_ai/feature/ai_chat/model/chat_message.dart';
+import 'package:flutter_application_ai/feature/ai_chat/services/call_service.dart';
+import 'package:flutter_application_ai/feature/ai_chat/services/session_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:permission_handler/permission_handler.dart';
-import '../services/call_service.dart';
-import '../services/session_service.dart';
-import 'chat_event.dart';
-import 'chat_state.dart';
 
 class ChatBloc extends Bloc<ChatEvent, ChatState> {
-  final SessionService _sessionService;
-  final CallService _callService;
-
-  StreamSubscription? _callEventsSub;
-  StreamSubscription? _botOutputSub;
-  StreamSubscription? _userTranscriptionSub;
-
   ChatBloc({
     required SessionService sessionService,
     required CallService callService,
@@ -34,6 +28,13 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
 
     _subscribeToServiceStreams();
   }
+
+  final SessionService _sessionService;
+  final CallService _callService;
+
+  StreamSubscription? _callEventsSub;
+  StreamSubscription? _botOutputSub;
+  StreamSubscription? _userTranscriptionSub;
 
   // ── Service stream subscriptions ──────────────────────────────────────────
 
@@ -74,6 +75,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
       await _callService.init();
       await _callService.join(config);
     } catch (e) {
+      print('Connection error: $e');
       emit(
         state.copyWith(
           connectionStatus: ConnectionStatus.disconnected,
@@ -102,7 +104,9 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     Emitter<ChatState> emit,
   ) async {
     final newEnabled = !state.micEnabled;
-    await _callService.setMicEnabled(newEnabled);
+
+    await _callService.setMicEnabled(enabled: newEnabled);
+
     emit(state.copyWith(micEnabled: newEnabled));
   }
 
@@ -115,8 +119,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     if (text.isEmpty) return;
 
     // Show user message immediately
-    final messages = List<ChatMessage>.from(state.messages)
-      ..add(ChatMessage(text: text, role: MessageRole.user));
+    final messages = List<ChatMessage>.from(state.messages)..add(ChatMessage(text: text, role: MessageRole.user));
 
     // Close current bot bubble so next bot reply starts fresh
     emit(state.copyWith(messages: messages, clearBotIndex: true));
@@ -130,7 +133,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     emit(
       state.copyWith(
         connectionStatus: ConnectionStatus.connected,
-        micEnabled: true,
+        micEnabled: state.micEnabled,
       ),
     );
   }

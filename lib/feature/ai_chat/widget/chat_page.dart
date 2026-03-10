@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_bloc.dart';
 import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_event.dart';
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_state.dart';
 import 'package:flutter_application_ai/feature/ai_chat/widget/chat_scope.dart';
 import 'package:flutter_application_ai/feature/ai_chat/widget/common/bottom_bar.dart';
 import 'package:flutter_application_ai/feature/ai_chat/widget/common/message_list.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../bloc/chat_state.dart';
-import '../bloc/chat_bloc.dart';
 
 class ChatPage extends StatelessWidget {
+  const ChatPage({
+    super.key,
+    required this.serverUrl,
+  });
+
   final String serverUrl;
 
-  const ChatPage({super.key, required this.serverUrl});
-
   @override
-  Widget build(BuildContext context) {
-    return ChatScope(serverUrl: serverUrl, child: const _ChatView());
-  }
+  Widget build(BuildContext context) => ChatScope(
+    serverUrl: serverUrl,
+    child: const _ChatView(),
+  );
 }
 
 class _ChatView extends StatelessWidget {
@@ -37,8 +41,7 @@ class _ChatView extends StatelessWidget {
 
               return !state.isConnected
                   ? ElevatedButton(
-                      onPressed: () =>
-                          context.read<ChatBloc>().add(ChatConnectRequested()),
+                      onPressed: () => context.read<ChatBloc>().add(ChatConnectRequested()),
                       child: const Text('Connect'),
                     )
                   : ElevatedButton(
@@ -65,8 +68,8 @@ class _ChatView extends StatelessWidget {
           }),
         ),
       ),
-      body: SafeArea(
-        child: const Column(
+      body: const SafeArea(
+        child: Column(
           children: [
             Expanded(child: MessageList()),
             BottomBar(),

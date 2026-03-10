@@ -14,7 +14,7 @@ class ChatState {
   const ChatState({
     this.connectionStatus = ConnectionStatus.disconnected,
     this.messages = const [],
-    this.micEnabled = false,
+    this.micEnabled = true,
     this.error,
     this.currentBotMessageIndex,
   });
@@ -36,9 +36,7 @@ class ChatState {
       messages: messages ?? this.messages,
       micEnabled: micEnabled ?? this.micEnabled,
       error: clearError ? null : (error ?? this.error),
-      currentBotMessageIndex: clearBotIndex
-          ? null
-          : (currentBotMessageIndex ?? this.currentBotMessageIndex),
+      currentBotMessageIndex: clearBotIndex ? null : (currentBotMessageIndex ?? this.currentBotMessageIndex),
     );
   }
 }

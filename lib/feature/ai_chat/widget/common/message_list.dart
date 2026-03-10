@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_bloc.dart';
+import 'package:flutter_application_ai/feature/ai_chat/bloc/chat_state.dart';
 import 'package:flutter_application_ai/feature/ai_chat/model/chat_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../bloc/chat_bloc.dart';
-import '../../bloc/chat_state.dart';
 
 class MessageList extends StatefulWidget {
   const MessageList({super.key});
